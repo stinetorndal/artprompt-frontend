@@ -1,9 +1,21 @@
 import { getToken, isLoggedIn } from "./tokenStorage";
 
 // Bygger indstillingerne til et request.
-// method: "GET", "POST", "PUT" eller "DELETE"
 // addToken: true, hvis endpointet kræver login
 // body: data, der skal sendes med (eller null)
+
+async function sendRequest(url, options) {
+  try {
+    return await fetch(url, options);
+  } catch {
+    const error = new Error(
+      "Kan ikke få kontakt til serveren. Prøv igen senere",
+    );
+    error.status = 0;
+    throw error;
+  }
+}
+
 function makeOptions(method, addToken, body) {
   const options = {
     method: method,
@@ -48,4 +60,4 @@ async function getErrorMessage(res) {
   }
 }
 
-export { makeOptions, handleHttpErrors };
+export { makeOptions, handleHttpErrors, sendRequest };

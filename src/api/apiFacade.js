@@ -1,6 +1,6 @@
 import { BASE_URL } from "./config";
 import { setToken, removeToken, isLoggedIn } from "./tokenStorage";
-import { makeOptions, handleHttpErrors } from "./httpHelpers";
+import { makeOptions, handleHttpErrors, sendRequest } from "./httpHelpers";
 
 const LOGIN_ENDPOINT = "/auth/login";
 const REGISTER_ENDPOINT = "/auth/register";
@@ -11,7 +11,7 @@ async function login(email, password) {
     email: email,
     password: password,
   });
-  const res = await fetch(BASE_URL + LOGIN_ENDPOINT, options);
+  const res = await sendRequest(BASE_URL + LOGIN_ENDPOINT, options);
   const data = await handleHttpErrors(res);
   setToken(data.token);
   return data;
@@ -23,7 +23,7 @@ async function register(email, password) {
     email: email,
     password: password,
   });
-  const res = await fetch(BASE_URL + REGISTER_ENDPOINT, options);
+  const res = await sendRequest(BASE_URL + REGISTER_ENDPOINT, options);
   return handleHttpErrors(res);
 }
 
@@ -36,7 +36,7 @@ function logout() {
 // endpoint: fx "/notes/user/1"
 async function fetchData(endpoint, method = "GET", body = null) {
   const options = makeOptions(method, true, body);
-  const res = await fetch(BASE_URL + endpoint, options);
+  const res = await sendRequest(BASE_URL + endpoint, options);
   return handleHttpErrors(res);
 }
 
