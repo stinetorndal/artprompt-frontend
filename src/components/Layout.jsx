@@ -1,16 +1,28 @@
-import { Outlet } from 'react-router'
-import Header from './Header'
+import { useState } from "react";
+import Header from "./Header";
+import facade from "../api/apiFacade";
+import { Outlet, useNavigate } from "react-router";
 
-// ./ betyder "i samme mappe som mig". / betyder "helt oppe i roden"
-
+//Fælles ramme om alle sider, header øverst og aktuelle side (outlet) under
+//Layout husker om bruger er logget ind, deler det med Header
 function Layout() {
-    return (
-        <>
-            <Header />
-            <Outlet />
-        </>
-    )
+  const [loggedIn, setLoggedIn] = useState(facade.isLoggedIn()); //når siden åbnes chekces for token=true/false loggedIn
+  const navigate = useNavigate();
+
+  //Logger ud, sletter token, opdaterer header og går til forside
+  function handleLogout() {
+    facade.logout();
+    setLoggedIn(false);
+    navigate("/");
+  }
+
+  return (
+    <>
+      <Header loggedIn={loggedIn} onLogout={handleLogout} />
+      <Outlet context={{ setLoggedIn }} />
+      {/* = Giv alle sider der vises adgang til setLoggedI, */}
+    </>
+  );
 }
 
-
-export default Layout
+export default Layout;
