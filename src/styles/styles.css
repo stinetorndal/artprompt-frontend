@@ -255,3 +255,10 @@ header nav .header-button {
   color: var(--color-background); /* Lys tekst på den mørke header */
   font-size: 0.9rem;
 }
+/* Et link, der ser ud som en knap */
+a.button-primary {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
