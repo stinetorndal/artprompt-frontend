@@ -11,14 +11,38 @@ function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
+// Læser oplysninger i tokens midterste del. Giver fx iat, userId mv og null hvis der ikke er noget token
+function getTokenData() {
+  const token = getToken();
+  if (!token) {
+    return null;
+  }
+  // JSON bruger anden udgave af base64 end den browseren bruger, så der skal rettes på streng før dekodning
+  const payload = token.split(".")[1];
+  const base64 = payload.replaceAll("-", "+").replaceAll("_", "/");
+  return JSON.parse(atob(base64));
+}
+
 // Sletter tokenet. Bruges, når man logger ud
 function removeToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
-//Er bruger logget ind? Ja, hvis der ligger et token
-function isLoggedIn() {
-  return getToken() != null;
+function isTokenExpired() {
+  const data = getTokenData();
+  return data.exp * 1000 < Date.now(); // exp er i sekunder, Date.now() i millisekunder
 }
 
-export { setToken, getToken, removeToken, isLoggedIn };
+//Er bruger logget ind? Ja, hvis der ligger et token. Ved udløb slettes det automatisk. Returnerer true/false
+function isLoggedIn() {
+  if (!getToken()) {
+    return false;
+  }
+  if (isTokenExpired()) {
+    removeToken();
+    return false;
+  }
+  return true;
+}
+
+export { setToken, getToken, removeToken, isLoggedIn, getTokenData };
