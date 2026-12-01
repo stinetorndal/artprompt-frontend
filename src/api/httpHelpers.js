@@ -54,7 +54,7 @@ async function handleHttpErrors(res) {
 async function getErrorMessage(res) {
   try {
     const body = await res.json();
-    return body.message || "Der skete en fejl";
+    return body.message || body.title || "Der skete en fejl";
   } catch {
     return "Der skete en fejl (" + res.status + ")";
   }

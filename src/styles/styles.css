@@ -159,13 +159,6 @@ h1,
   color: inherit;
 }
 
-/* --- Fejlbesked --- */
-.error-message {
-  color: #b3261e; /* Mørkerød, der er nem at læse på lys baggrund */
-  font-weight: 600;
-  margin: 0;
-}
-
 /* --- Formular-kort: Log på og Opret bruger --- */
 .form-card {
   max-width: 480px; /* Kortet bliver ikke bredere end 480px */

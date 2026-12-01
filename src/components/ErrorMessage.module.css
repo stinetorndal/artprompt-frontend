@@ -1,0 +1,6 @@
+/* Fejlbesked. Klasen gælder kun i ErrorMessage, fordi det er et CSS-module */
+.message {
+  color: #b3261e; /* Mørkerød, der er nem at læse på lys baggrund */
+  font-weight: 600;
+  margin: 0;
+}
