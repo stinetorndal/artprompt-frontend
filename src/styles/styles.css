@@ -249,3 +249,9 @@ header nav .header-button {
   font-weight: 700;
   cursor: pointer;
 }
+/* Teksten med brugerens email i headeren */
+.header-user {
+  align-self: center; /* Står på linje med knapperne */
+  color: var(--color-background); /* Lys tekst på den mørke header */
+  font-size: 0.9rem;
+}

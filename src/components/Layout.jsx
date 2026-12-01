@@ -7,6 +7,7 @@ import { Outlet, useNavigate } from "react-router";
 //Layout husker om bruger er logget ind, deler det med Header
 function Layout() {
   const [loggedIn, setLoggedIn] = useState(facade.isLoggedIn()); //når siden åbnes chekces for token=true/false loggedIn
+  const email = loggedIn ? facade.getTokenData().sub : null; //hvis loggedIn=true, hentes email fra token
   const navigate = useNavigate();
 
   //Logger ud, sletter token, opdaterer header og går til forside
@@ -18,7 +19,7 @@ function Layout() {
 
   return (
     <>
-      <Header loggedIn={loggedIn} onLogout={handleLogout} />
+      <Header loggedIn={loggedIn} email={email} onLogout={handleLogout} />
       <Outlet context={{ setLoggedIn }} />
       {/* = Giv alle sider der vises adgang til setLoggedI, */}
     </>

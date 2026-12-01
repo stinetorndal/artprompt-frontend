@@ -1,5 +1,10 @@
 import { BASE_URL } from "./config";
-import { setToken, removeToken, isLoggedIn } from "./tokenStorage";
+import {
+  setToken,
+  removeToken,
+  isLoggedIn,
+  getTokenData,
+} from "./tokenStorage";
 import { makeOptions, handleHttpErrors, sendRequest } from "./httpHelpers";
 
 const LOGIN_ENDPOINT = "/auth/login";
@@ -41,6 +46,6 @@ async function fetchData(endpoint, method = "GET", body = null) {
 }
 
 // Samler funktionerne i ét objekt, som siderne importerer
-const facade = { login, register, logout, fetchData, isLoggedIn };
+const facade = { login, register, logout, fetchData, isLoggedIn, getTokenData };
 
 export default facade;
