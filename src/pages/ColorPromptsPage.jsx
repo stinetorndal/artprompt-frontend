@@ -2,7 +2,7 @@
 function ColorPromptsPage() {
     return (
         <main>
-            <h1>Farveprompter</h1>
+            <h1>Vælg en farve og få vist ti billeder</h1>
         </main>
     )
 }
