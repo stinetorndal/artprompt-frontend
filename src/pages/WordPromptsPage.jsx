@@ -1,37 +1,43 @@
-import facade from "../api/apiFacade";
 import { useState, useEffect } from "react";
-import CategorySelect from "../components/forms/CategorySelect";
+import facade from "../api/apiFacade";
+import WordPromptForm from "../components/prompts/WordPromptForm.jsx";
+import PromptResult from "../components/prompts/PromptResult";
+import ErrorMessage from "../components/ErrorMessage";
 
+// Side, hvor brugeren vælger to kategorier og får et tilfældigt ord fra hver
 function WordPromptsPage() {
   const [categories, setCategories] = useState([]);
-  const [cat1, setCat1] = useState("");
-  const [cat2, setCat2] = useState("");
-  //Henter kategorier fra backend
+  // De to ord og deres kategorier. null = intet resultat endnu
+  const [result, setResult] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Henter kategorierne én gang, når siden åbner
   useEffect(() => {
     async function loadCategories() {
-      const data = await facade.fetchData("/prompts/categories");
-      setCategories(data);
+      try {
+        setCategories(await facade.fetchData("/prompts/categories"));
+      } catch (err) {
+        setErrorMessage(err.message);
+      }
     }
     loadCategories();
   }, []);
 
+  // Spørger backend om to tilfældige ord og gemmer dem sammen med kategorierne
+  async function handleGetWords(cat1, cat2) {
+    const data = await facade.fetchData(
+      `/prompts/random?cat1=${cat1}&cat2=${cat2}`,
+    );
+    setResult({ cat1: cat1, cat2: cat2, word1: data.word1, word2: data.word2 });
+  }
+
   return (
-    <main>
-      <h1>Vælg fra to kategorier og få vist to ord</h1>
-      <CategorySelect
-        id="cat1"
-        label="Første kategori"
-        value={cat1}
-        onChange={setCat1}
-        categories={categories}
-      />
-      <CategorySelect
-        id="cat2"
-        label="Anden kategori"
-        value={cat2}
-        onChange={setCat2}
-        categories={categories.filter((category) => category !== cat1)}
-      />
+    <main className="prompt-page">
+      <h1>Ordprompter</h1>
+      <p>Vælg to kategorier, og få et tilfældigt ord fra hver.</p>
+      <ErrorMessage message={errorMessage} />
+      <WordPromptForm categories={categories} onSubmit={handleGetWords} />
+      <PromptResult result={result} />
     </main>
   );
 }

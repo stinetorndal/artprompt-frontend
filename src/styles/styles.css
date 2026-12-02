@@ -85,6 +85,26 @@ header nav a:hover {
   background-color: var(--color-background);
 }
 
+/* Log ud-knappen ser ud som linkene i headeren */
+header nav .header-button {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Teksten med brugerens email i headeren */
+.header-user {
+  align-self: center; /* Står på linje med knapperne */
+  color: var(--color-background); /* Lys tekst på den mørke header */
+  font-size: 0.9rem;
+}
+
 /* --- Indholdet under headeren --- */
 main,
 h1,
@@ -116,21 +136,16 @@ h1,
 }
 
 /* --- Overskriften i kortet --- */
+/* Samme farve som kortets tekst, ellers forsvinder den på det mørke kort */
 .feature-card h2 {
   margin: 0;
   font-size: 2.5rem;
+  color: inherit;
 }
 
 /* --- Teksten i kortet --- */
 .feature-card p {
   margin: 0;
-}
-
-/* --- Media query: på skærme smallere end 800px --- */
-@media (max-width: 800px) {
-  .feature-cards {
-    grid-template-columns: 1fr; /* Kun 1 kolonne, så kortene står under hinanden */
-  }
 }
 
 /* --- Kortenes farver (variant) --- */
@@ -153,13 +168,7 @@ h1,
   color: var(--color-text);
 }
 
-/* Overskriften i kortet får samme farve som kortets tekst.
-   Ellers ville den mørkegrønne overskrift forsvinde på det mørkegrønne kort */
-.feature-card h2 {
-  color: inherit;
-}
-
-/* --- Formular-kort: Log på og Opret bruger --- */
+/* --- Formular-kort: Log på, Opret bruger, Min side og fejlsiden --- */
 .form-card {
   max-width: 480px; /* Kortet bliver ikke bredere end 480px */
   margin: 3rem auto; /* auto til venstre og højre centrerer kortet */
@@ -186,15 +195,29 @@ h1,
   font-weight: 700;
 }
 
+/* Tekstfelter, tekstområder og dropdowns ser ens ud */
 .form input,
-.form textarea {
+.form textarea,
+.form select {
   padding: 0.9rem 1rem;
   margin-bottom: 0.8rem;
   border: 2px solid var(--color-primary);
   border-radius: 14px;
+  background-color: #ffffff;
   resize: vertical;
   font-family: inherit; /* Samme skrifttype som resten af siden */
   font-size: 1rem;
+}
+
+/* Linjen med "Ingen bruger endnu?" under formularen */
+.form-footer {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.form-footer a {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* --- Knapper, der kan genbruges overalt --- */
@@ -222,38 +245,78 @@ h1,
   color: var(--color-primary);
 }
 
-/* Linjen med "Ingen bruger endnu?" under formularen */
-.form-footer {
-  margin: 1.5rem 0 0;
-  text-align: center;
+/* En knap, der ikke kan trykkes på endnu */
+.button-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.form-footer a {
-  color: var(--color-primary);
-  font-weight: 700;
-}
-/* Log ud-knappen ser ud som linkene i headeren */
-header nav .header-button {
-  padding: 0.6rem 1.4rem;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--color-accent);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-/* Teksten med brugerens email i headeren */
-.header-user {
-  align-self: center; /* Står på linje med knapperne */
-  color: var(--color-background); /* Lys tekst på den mørke header */
-  font-size: 0.9rem;
-}
 /* Et link, der ser ud som en knap */
 a.button-primary {
   display: block;
   margin-top: 1.5rem;
   text-align: center;
   text-decoration: none;
+}
+
+/* --- Ordprompter-siden --- */
+/* Formularen bliver ikke bredere end 480px, ligesom i præsentationen */
+.prompt-page .form {
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+/* De to ordkort ved siden af hinanden */
+.prompt-result {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 3rem;
+}
+
+/* Ét ordkort: kategori øverst, ordet stort under, alt centreret */
+.word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 180px;
+  padding: 2rem;
+  border-radius: 28px;
+  color: var(--color-text);
+}
+
+.word-card--accent {
+  background-color: var(--color-accent);
+}
+
+.word-card--light {
+  background-color: #fffaf5;
+}
+
+/* Kategorien: lille tekst med luft mellem bogstaverne */
+.word-card-category {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Selve ordet: stort, i overskrifts-skrifttypen */
+.word-card-word {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+}
+
+/* --- Mobil: skærme smallere end 800px --- */
+@media (max-width: 800px) {
+  /* Kortene på forsiden står under hinanden */
+  .feature-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* De to ordkort står under hinanden */
+  .prompt-result {
+    grid-template-columns: 1fr;
+  }
 }
