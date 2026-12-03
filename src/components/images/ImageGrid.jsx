@@ -1,6 +1,7 @@
 // Viser billeder i et gitter med en tekst under hvert billede.
 // Hvert billede skal have: id, src (adressen), alt (beskrivelse) og caption (tekst under).
 // Bruges på En farve og Kendte malere
+
 function ImageGrid({ images }) {
   return (
     <div className="image-grid">
