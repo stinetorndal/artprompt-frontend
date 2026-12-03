@@ -1,3 +1,5 @@
+import { getCategoryName } from "../prompts/CategoryNames";
+
 // Dropdown med kategorier. Bruges to gange på Ordprompter
 function CategorySelect({ id, label, value, onChange, categories }) {
   return (
@@ -7,7 +9,7 @@ function CategorySelect({ id, label, value, onChange, categories }) {
         <option value="">Vælg kategori</option>
         {categories.map((category) => (
           <option key={category} value={category}>
-            {category}
+            {getCategoryName(category)}
           </option>
         ))}
       </select>
