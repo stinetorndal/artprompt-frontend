@@ -1,4 +1,4 @@
-import { getCategoryName } from "./CategoryNames";
+import { getCategoryName } from "./categoryNames";
 
 // Et kort der viser et ord og en kategori. Bruges i WordPromptsPage.jsx
 function WordCard({ category, word, variant }) {

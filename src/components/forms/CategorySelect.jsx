@@ -1,4 +1,4 @@
-import { getCategoryName } from "../prompts/CategoryNames";
+import { getCategoryName } from "../prompts/categoryNames";
 
 // Dropdown med kategorier. Bruges to gange på Ordprompter
 function CategorySelect({ id, label, value, onChange, categories }) {
