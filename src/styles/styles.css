@@ -401,3 +401,22 @@ a.button-primary {
   padding: 0.7rem 1.5rem;
   margin-bottom: 2rem;
 }
+/* --- Gem-knappen under billeder og malerier --- */
+.save-button {
+  margin-top: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Teksten "Gemt ✓", der kommer, når billedet er gemt */
+.save-status {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+  color: var(--color-primary);
+}

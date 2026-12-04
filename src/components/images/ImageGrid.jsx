@@ -1,8 +1,10 @@
+import SaveButton from "./SaveButton";
+
 // Viser billeder i et gitter med en tekst under hvert billede.
 // Hvert billede skal have: id, src (adressen), alt (beskrivelse) og caption (tekst under).
-// Bruges på En farve og Kendte malere
+// Bruges på En farve og Kendte malere. Har siden givet onSave, vises en gem-knap under hvert billede
 
-function ImageGrid({ images }) {
+function ImageGrid({ images, onSave }) {
   return (
     <div className="image-grid">
       {images.map((image) => (
@@ -16,6 +18,7 @@ function ImageGrid({ images }) {
             <img src={image.src} alt={image.alt} loading="lazy" />
           </a>
           <figcaption>{image.caption}</figcaption>
+          {onSave && <SaveButton onSave={() => onSave(image)} />}
         </figure>
       ))}
     </div>

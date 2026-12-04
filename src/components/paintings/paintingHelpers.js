@@ -25,6 +25,7 @@ function toGridImage(painting) {
     href: painting.url,
     alt: `${painting.title} af ${painting.artist}`,
     caption: `${painting.title}, ${painting.artist}${year}`,
+    data: painting, // Gemmer hele maleriet, så det kan bruges, hvis man vil gemme det
   };
 }
 

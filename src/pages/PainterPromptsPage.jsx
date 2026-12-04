@@ -1,5 +1,5 @@
-import { useState, useEffect, use } from "react";
-import { useSearchParams } from "react-router";
+import { useState, useEffect } from "react";
+import { useSearchParams, useOutletContext } from "react-router";
 import facade from "../api/apiFacade";
 import ArtistSelect from "../components/paintings/ArtistSelect";
 import ImageGrid from "../components/images/ImageGrid";
@@ -17,6 +17,7 @@ function PainterPromptsPage() {
   const [paintings, setPaintings] = useState([]);
   const [refreshCount, setRefreshCount] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
+  const { loggedIn } = useOutletContext(); // Får loggedIn fra Layout, så gem-knap vises, hvis brugeren er logget ind
 
   // Henter listen af kunstnere, når siden indlæses
   useEffect(() => {
@@ -48,6 +49,9 @@ function PainterPromptsPage() {
     setSearchParams(newArtist ? { artist: newArtist } : {});
   }
 
+  async function handleSavePainting(image) {
+    await facade.fetchData("/paintings/save", "POST", image.data);
+  }
   return (
     <main className="prompt-page">
       <h1>Kendte malere</h1>
@@ -68,7 +72,10 @@ function PainterPromptsPage() {
         Vis op til 5 malerier
       </button>
       <ErrorMessage message={errorMessage} />
-      <ImageGrid images={paintings.filter((p) => p.url).map(toGridImage)} />
+      <ImageGrid
+        images={paintings.filter((p) => p.url).map(toGridImage)}
+        onSave={loggedIn ? handleSavePainting : undefined}
+      />
     </main>
   );
 }

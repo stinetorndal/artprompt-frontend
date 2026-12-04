@@ -20,7 +20,7 @@ function Layout() {
   return (
     <>
       <Header loggedIn={loggedIn} email={email} onLogout={handleLogout} />
-      <Outlet context={{ setLoggedIn }} />
+      <Outlet context={{ loggedIn, setLoggedIn }} />
       {/* = Giv alle sider der vises adgang til setLoggedI, */}
     </>
   );
