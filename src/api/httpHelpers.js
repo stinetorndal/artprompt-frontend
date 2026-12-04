@@ -20,7 +20,6 @@ function makeOptions(method, addToken, body) {
   const options = {
     method: method,
     headers: {
-      "Content-Type": "application/json",
       Accept: "application/json",
     },
   };
@@ -28,6 +27,7 @@ function makeOptions(method, addToken, body) {
     options.headers.Authorization = "Bearer " + getToken();
   }
   if (body) {
+    options.headers["Content-Type"] = "application/json";
     options.body = JSON.stringify(body);
   }
   return options;
