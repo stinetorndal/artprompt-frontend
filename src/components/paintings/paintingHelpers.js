@@ -26,4 +26,4 @@ function toGridImage(painting) {
   };
 }
 
-export { buildRandomUrl, toGridImage };
+export { buildRandomUrl, toGridImage, toThumbnail };

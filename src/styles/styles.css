@@ -492,3 +492,47 @@ a.button-primary {
   font-size: 1rem;
   box-sizing: border-box;
 }
+/* Dashboard: noter til venstre, billeder og malerier til højre */
+.profile-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas:
+    "notes images"
+    "notes paintings";
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Hver sektion får sit felt i tegningen */
+.profile-notes {
+  grid-area: notes;
+}
+
+.profile-images {
+  grid-area: images;
+}
+
+.profile-paintings {
+  grid-area: paintings;
+}
+
+/* Gap styrer afstanden nu, så kortene skal ikke have margin */
+.profile-dashboard .profile-section {
+  margin-bottom: 0;
+}
+
+/* Billedgitteret på Min side: så mange kolonner, der er plads til */
+.profile-dashboard .image-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* Mobil: alt under hinanden */
+@media (max-width: 800px) {
+  .profile-dashboard {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "notes"
+      "images"
+      "paintings";
+  }
+}
