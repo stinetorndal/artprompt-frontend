@@ -1,51 +1,30 @@
-import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router";
+import { useState } from "react";
+import { useSearchParams, useOutletContext } from "react-router";
 import facade from "../api/apiFacade";
 import ColorPicker from "../components/colors/ColorPicker";
 import ErrorMessage from "../components/ErrorMessage";
 import ImageGrid from "../components/images/ImageGrid";
-import { getColorName } from "../components/colors/colorNames";
-
-function toGridImage(unsplashImage, color) {
-  return {
-    id: unsplashImage.id,
-    src: unsplashImage.urls.regular,
-    alt: `Billede fra Unsplash i farven ${getColorName(color)}`,
-    caption: `Foto: ${unsplashImage.user.name} på Unsplash`,
-  };
-}
+import useColorImages from "../components/colors/useColorImages";
+import { toGridImage } from "../components/colors/unsplashHelpers";
 
 // Side, hvor brugeren vælger en farve og ser billeder fra Unsplash i den farve.
-// Den valgte farve står i adressen, fx /color?color=RED
+// Den valgte farve står i adressen, fx /color?color=RED.
+// Data hentes af useColorImages. Siden viser dem og håndterer brugerens valg
 function ColorPromptsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const color = searchParams.get("color");
-  const [images, setImages] = useState([]);
-  const [errorMessage, setErrorMessage] = useState("");
   const [refreshCount, setRefreshCount] = useState(0);
-
-  // Henter billeder, hver gang farven i adressen ændrer sig
-  useEffect(() => {
-    if (!color) {
-      return;
-    }
-    async function loadImages() {
-      setErrorMessage("");
-      try {
-        setImages(await facade.fetchData(`/unsplash/color?color=${color}`));
-      } catch (err) {
-        setErrorMessage(err.message);
-      }
-    }
-    loadImages();
-  }, [color, refreshCount]);
+  const { loggedIn } = useOutletContext();
+  const { images, errorMessage } = useColorImages(color, refreshCount);
 
   // Sætter den valgte farve i adressen
   function handleSelectColor(newColor) {
     setSearchParams({ color: newColor });
   }
-  function handleRefresh() {
-    setRefreshCount(refreshCount + 1);
+
+  // Gemmer et billede på brugerens liste. Backend finder brugeren ud fra tokenet
+  async function handleSaveImage(image) {
+    await facade.fetchData("/images/save", "POST", image.data);
   }
 
   return (
@@ -57,13 +36,16 @@ function ColorPromptsPage() {
         <button
           type="button"
           className="button-secondary refresh-button"
-          onClick={handleRefresh}
+          onClick={() => setRefreshCount(refreshCount + 1)}
         >
           Vis 10 nye billeder med samme farve
         </button>
       )}
       <ErrorMessage message={errorMessage} />
-      <ImageGrid images={images.map((image) => toGridImage(image, color))} />
+      <ImageGrid
+        images={images.map((image) => toGridImage(image, color))}
+        onSave={loggedIn ? handleSaveImage : undefined}
+      />
     </main>
   );
 }

@@ -1,7 +1,4 @@
 // Laver en IIIF-adresse om til en mindre udgave, 600 pixels bred.
-
-import { href } from "react-router";
-
 // "full/max" er den største størrelse, "full/600," er 600 pixels bred
 function toThumbnail(url) {
   return url.replace("/full/max/", "/full/600,/");
