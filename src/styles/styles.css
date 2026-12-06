@@ -420,3 +420,75 @@ a.button-primary {
   font-weight: 700;
   color: var(--color-primary);
 }
+/* --- Min side --- */
+/* Hver sektion på Min side er et lyst kort, ligesom formularerne */
+.profile-section {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-radius: 28px;
+  background-color: #fffaf5;
+}
+
+.profile-section h2 {
+  margin-top: 0;
+  font-size: 2.5rem;
+}
+
+/* Listen med noter */
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Én note */
+.note-item {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 14px;
+}
+
+.note-text {
+  margin: 0 0 0.5rem;
+  white-space: pre-wrap; /* Bevarer linjeskift, som brugeren har skrevet */
+}
+
+.note-date {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+/* Knapperne under en note */
+.note-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.note-button {
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.note-button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+/* Tekstfeltet, når en note rettes */
+.note-edit {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
