@@ -11,6 +11,7 @@
   --color-primary: #032c19;
   --color-accent: #829658;
   --color-text: #031707;
+  --color-card: #fffaf5;
 
   --font-heading: "Gochi Hand", cursive;
   --font-body: "Nunito", Arial, sans-serif;
@@ -442,7 +443,7 @@ a.button-primary {
   margin-bottom: 2rem;
   padding: 2rem;
   border-radius: 28px;
-  background-color: #fffaf5;
+  background-color: var(--color-card);
 }
 
 .profile-section h2 {
@@ -540,6 +541,48 @@ a.button-primary {
 /* Billedgitteret på Min side: så mange kolonner, der er plads til */
 .profile-dashboard .image-grid {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+/* Min side har sin egen baggrund, så temaet kan skifte den */
+.profile-page {
+  padding: 2rem;
+  border-radius: 28px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* Mørkt tema: samme variabler, nye værdier. Gælder kun inde på Min side */
+.profile-page[data-theme="dark"] {
+  --color-background: #0c0b0b;
+  --color-card: #1b2e24;
+  --color-text: #eddcce;
+  --color-primary: #c5d49a;
+}
+/* Når Min side er mørk, bliver hele baggrunden bag den også mørk */
+body:has(.profile-page[data-theme="dark"]) {
+  background-color: #0c0b0b;
+}
+
+/* Overskrift og tema-knap på samme linje */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 /* Mobil: alt under hinanden */

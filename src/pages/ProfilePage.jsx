@@ -5,6 +5,8 @@ import NoteList from "../components/notes/NoteList";
 import useNotes from "../components/notes/useNotes";
 import ImageGrid from "../components/images/ImageGrid";
 import useSavedItems from "../components/saved/useSavedItems";
+import useTheme from "../components/themes/useTheme";
+import ThemeToggle from "../components/themes/ThemeToggle";
 
 // Brugerens egen side med noter, gemte billeder og malerier. Kræver login
 function ProfilePage() {
@@ -12,10 +14,14 @@ function ProfilePage() {
   const { notes, errorMessage, addNote, deleteNote, updateNote } =
     useNotes(userId);
   const saved = useSavedItems(userId);
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <main className="profile-page">
-      <h1>Min side</h1>
+    <main className="profile-page" data-theme={theme}>
+      <div className="profile-header">
+        <h1>Min side</h1>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
+      </div>
       {/* hver <section> er en boks på siden */}
       <div className="profile-dashboard">
         <section className="profile-section profile-notes">
