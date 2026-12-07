@@ -24,7 +24,26 @@ function useSavedItems(userId) {
     }
     loadSavedItems();
   }, [userId]);
-  return { images, paintings, errorMessage };
+  // Sletter et gemt billede i backend og fjerner det fra listen
+  async function deleteImage(id) {
+    try {
+      await facade.fetchData(`/images/${id}`, "DELETE");
+      setImages(images.filter((image) => image.id !== id));
+    } catch (err) {
+      setErrorMessage(err.message);
+    }
+  }
+  // Sletter et gemt maleri i backend og fjerner det fra listen
+  async function deletePainting(id) {
+    try {
+      await facade.fetchData(`/paintings/${id}`, "DELETE");
+      setPaintings(paintings.filter((painting) => painting.id !== id));
+    } catch (err) {
+      setErrorMessage(err.message);
+    }
+  }
+
+  return { images, paintings, errorMessage, deleteImage, deletePainting };
 }
 
 export default useSavedItems;

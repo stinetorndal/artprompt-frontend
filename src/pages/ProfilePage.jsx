@@ -31,14 +31,14 @@ function ProfilePage() {
           {saved.images.length === 0 && (
             <p>Du har ingen gemte billeder endnu.</p>
           )}
-          <ImageGrid images={saved.images} />
+          <ImageGrid images={saved.images} onDelete={saved.deleteImage} />
         </section>
         <section className="profile-section profile-paintings">
           <h2>Gemte malerier</h2>
           {saved.paintings.length === 0 && (
             <p>Du har ingen gemte malerier endnu.</p>
           )}
-          <ImageGrid images={saved.paintings} />
+          <ImageGrid images={saved.paintings} onDelete={saved.deletePainting} />
         </section>
       </div>
     </main>

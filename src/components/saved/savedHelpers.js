@@ -14,7 +14,7 @@ function savedImageToGrid(image) {
 // Oversætter et gemt maleri til ImageGrid-formen. Bruger et lille IIIF-billede
 function savedPaintingToGrid(painting) {
   return {
-    id: painting.externalId,
+    id: painting.id,
     src: toThumbnail(painting.url),
     href: painting.url,
     alt: painting.title,

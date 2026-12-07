@@ -413,6 +413,22 @@ a.button-primary {
   font-weight: 700;
   cursor: pointer;
 }
+/* Slet-knap under gemte billeder på Min side */
+.delete-button {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
 
 /* Teksten "Gemt ✓", der kommer, når billedet er gemt */
 .save-status {
