@@ -1,7 +1,7 @@
 // Danske navne til kategorierne fra backend.
 // Backend bruger de engelske navne. Brugeren ser de danske
 const CATEGORY_NAMES = {
-  SEASONS: "Årstider",
+  SEASONS: "Årstider og vejr",
   CREATURE: "Væsener",
   PLACES: "Steder",
   ANIMALS: "Dyr",
