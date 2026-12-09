@@ -14,7 +14,10 @@ function PainterPromptsPage() {
   const artist = searchParams.get("artist") || "";
   const [refreshCount, setRefreshCount] = useState(0);
   const { loggedIn } = useOutletContext();
-  const { artists, paintings, errorMessage } = usePaintings(artist, refreshCount);
+  const { artists, paintings, errorMessage } = usePaintings(
+    artist,
+    refreshCount,
+  );
 
   // Sætter kunstneren i adressen. "Alle kunstnere" fjerner den fra adressen
   function handleSelectArtist(newArtist) {
@@ -29,11 +32,21 @@ function PainterPromptsPage() {
   return (
     <main className="prompt-page">
       <h1>Kendte malere</h1>
-      <p>Se malerier fra Rijksmuseum. Vælg en kunstner, eller se tilfældige malerier.</p>
-      <ArtistSelect artists={artists} value={artist} onChange={handleSelectArtist} />
-      <button type="button" className="button-secondary refresh-button"
-        onClick={() => setRefreshCount(refreshCount + 1)}>
-        Vis 5 nye malerier
+      <p>
+        Se malerier fra Rijksmuseum. Vælg en kunstner, eller se tilfældige
+        malerier.
+      </p>
+      <ArtistSelect
+        artists={artists}
+        value={artist}
+        onChange={handleSelectArtist}
+      />
+      <button
+        type="button"
+        className="button-secondary refresh-button"
+        onClick={() => setRefreshCount(refreshCount + 1)}
+      >
+        Vis op til 5 nye malerier
       </button>
       <ErrorMessage message={errorMessage} />
       <ImageGrid

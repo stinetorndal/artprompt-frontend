@@ -4,6 +4,7 @@ import {
   removeToken,
   isLoggedIn,
   getTokenData,
+  isAdmin,
 } from "./tokenStorage";
 import { makeOptions, handleHttpErrors, sendRequest } from "./httpHelpers";
 
@@ -46,6 +47,14 @@ async function fetchData(endpoint, method = "GET", body = null) {
 }
 
 // Samler funktionerne i ét objekt, som siderne importerer
-const facade = { login, register, logout, fetchData, isLoggedIn, getTokenData };
+const facade = {
+  login,
+  register,
+  logout,
+  fetchData,
+  isLoggedIn,
+  getTokenData,
+  isAdmin,
+};
 
 export default facade;

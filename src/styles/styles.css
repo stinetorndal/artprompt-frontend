@@ -617,3 +617,18 @@ body:has(.profile-page[data-theme="dark"]) {
       "paintings";
   }
 }
+/* Admin-sektionen ligger over dashboardet */
+.profile-admin {
+  margin-top: 2rem;
+}
+
+.profile-admin .form {
+  max-width: 480px;
+}
+
+/* Grøn besked, når et ord er tilføjet */
+.success-message {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}

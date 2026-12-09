@@ -45,4 +45,12 @@ function isLoggedIn() {
   return true;
 }
 
-export { setToken, getToken, removeToken, isLoggedIn, getTokenData };
+//Svarer true hvis bruger er logget ind som admin
+//Uden token returnerer getTOkenData intet, .role giver fejl og siden går i stykker. Kun brugervenlighed
+function isAdmin() {
+  if (!isLoggedIn()) {
+    return false;
+  }
+  return getTokenData().role === "ADMIN";
+}
+export { setToken, getToken, removeToken, isLoggedIn, getTokenData, isAdmin };
